@@ -11,12 +11,14 @@ Winner: Angle 2. It is cookable as written: exact ratio, leavening, rest, medium
 import os
 from pathlib import Path
 
+# Final line; bubbles holding their holes is the flip cue worth remembering.
 ENTRY = 'Whisk 200g flour, 1 tbsp sugar, 2 tsp baking powder and a pinch of salt with 300ml milk, 1 egg and melted butter, rest 10 minutes, fry on medium until bubbles hold their holes, flip once.'
 
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200, "entry must be 1 to 200 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
